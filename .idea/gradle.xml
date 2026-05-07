@@ -9,12 +9,12 @@
         <option name="gradleJvm" value="#GRADLE_LOCAL_JAVA_HOME" />
         <option name="modules">
           <set>
-            <option value="$PROJECT_DIR$" />
-            <option value="$PROJECT_DIR$/app" />
-            <option value="$PROJECT_DIR$/backend" />
-            <option value="$PROJECT_DIR$/backend/weather-api" />
-            <option value="$PROJECT_DIR$/backend/weather-database" />
-            <option value="$PROJECT_DIR$/backend/weather-repository" />
+            <option value="/mnt/hdd/AndroidStudioProjects/android-weather-app" />
+            <option value="/mnt/hdd/AndroidStudioProjects/android-weather-app/app" />
+            <option value="/mnt/hdd/AndroidStudioProjects/android-weather-app/backend" />
+            <option value="/mnt/hdd/AndroidStudioProjects/android-weather-app/backend/weather-api" />
+            <option value="/mnt/hdd/AndroidStudioProjects/android-weather-app/backend/weather-database" />
+            <option value="/mnt/hdd/AndroidStudioProjects/android-weather-app/backend/weather-repository" />
           </set>
         </option>
       </GradleProjectSettings>

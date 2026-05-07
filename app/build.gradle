@@ -36,6 +36,7 @@ android {
     }
     kotlinOptions {
         jvmTarget = '11'
+        freeCompilerArgs += "-opt-in=kotlinx.coroutines.ExperimentalCoroutinesApi"
     }
 }
 
@@ -58,4 +59,11 @@ dependencies {
 
     // shimmer
     implementation libs.shimmer
+
+    // test
+    androidTestImplementation libs.coroutine.test
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.espresso.core
+    androidTestImplementation libs.androidx.espression.contrib
+    androidTestImplementation libs.mockk
 }

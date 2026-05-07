@@ -31,6 +31,7 @@ import rahulstech.weather.repository.util.toDayWeather
 import rahulstech.weather.repository.util.toDayWeatherModel
 import rahulstech.weather.repository.util.toDayWeatherModelList
 import rahulstech.weather.repository.util.toHourWeatherList
+import rahulstech.weather.repository.util.toHourWeatherModel
 import rahulstech.weather.repository.util.toHourWeatherModelList
 import java.time.LocalDate
 import java.time.LocalDateTime
@@ -49,6 +50,10 @@ internal class WeatherRepositoryImpl(
         private const val HOURLY_FORECAST_REFRESH_COUNT = 6
         private const val HOURLY_FORECAST_REFRESH_RATE = (24 / HOURLY_FORECAST_REFRESH_COUNT) * 60 // in minutes
     }
+
+    private val hourWeatherDao = daos.getHourWeatherDao()
+    private val dayWeatherDao = daos.getDayWeatherDao()
+    private val cityDao = daos.getCityDao()
 
 //    private var _citySearchJob: Job? = null
 //
@@ -181,7 +186,7 @@ internal class WeatherRepositoryImpl(
         emit(Resource.Loading())
 
         try {
-            val city = getLocalCityById(cityId);
+            val city = getLocalCityById(cityId)
             if (null == city) {
                 emit(Resource.Error(WeatherRepositoryException("no city found for id $cityId")))
             }
@@ -300,6 +305,10 @@ internal class WeatherRepositoryImpl(
         }
     }
 
+
+
+
+
     override suspend fun getHourlyForecast(
         cityId: Long,
         date: LocalDate
@@ -339,6 +348,21 @@ internal class WeatherRepositoryImpl(
                 }
             }
     }
+
+
+
+
+
+
+    override fun getForecastHourly(cityId: Long, date: LocalDate): Flow<List<HourWeatherModel>> {
+        return hourWeatherDao.getCityHourlyWeatherForWholeDay(cityId,date)
+            .map { forecast ->
+                forecast.map {
+                    it.toHourWeatherModel()
+                }
+            }
+    }
+
 
     ////////////////////////////////////////////////////////////
     //                      Helpers                          //

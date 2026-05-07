@@ -4,7 +4,7 @@ kotlin = "1.9.24"
 coreKtx = "1.10.1"
 junit = "4.13.2"
 junitVersion = "1.2.1"
-espressoCore = "3.6.1"
+vEspresso = "3.6.1"
 appcompat = "1.7.0"
 material = "1.12.0"
 activity = "1.9.3"
@@ -15,12 +15,14 @@ vKoin = '4.0.3'
 vMockWebServer = '4.10.0'
 vWeatherIconView = '2.0.0'
 vShimmer = '1.0.1'
+vMockk = '1.13.10'
+vCoroutine = '1.10.2'
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }
-androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "espressoCore" }
+androidx-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "vEspresso" }
 androidx-appcompat = { group = "androidx.appcompat", name = "appcompat", version.ref = "appcompat" }
 material = { group = "com.google.android.material", name = "material", version.ref = "material" }
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "activity" }
@@ -35,6 +37,10 @@ koin-android = { group = 'io.insert-koin', name = 'koin-android', version.ref = 
 mockwebserver = { group = 'com.squareup.okhttp3', name = 'mockwebserver', version.ref = 'vMockWebServer'}
 weathericonview = { group = 'com.github.rahulstech', name = 'weathericonview', version.ref = 'vWeatherIconView' }
 shimmer = { group = 'com.github.rahulstech', name = 'shimmer-android', version.ref = 'vShimmer' }
+mockk = { group = "io.mockk", name = "mockk", version.ref = "vMockk" }
+coroutine-test={ group = "org.jetbrains.kotlinx", name="kotlinx-coroutines-test", version.ref="vCoroutine"}
+coroutine-android={ group='org.jetbrains.kotlinx', name='kotlinx-coroutines-android', version.ref='vCoroutine' }
+androidx-espression-contrib={ group="androidx.test.espresso", name="espresso-contrib", version.ref="vEspresso" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

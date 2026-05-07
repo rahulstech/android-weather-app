@@ -1,14 +1,11 @@
 package rahulstech.weather.repository
 
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import rahulstech.weather.repository.model.CityModel
-import rahulstech.weather.repository.model.CurrentWeatherModel
 import rahulstech.weather.repository.model.DayWeatherModel
 import rahulstech.weather.repository.model.HourWeatherModel
 import rahulstech.weather.repository.util.Resource
 import java.time.LocalDate
-import java.time.LocalDateTime
 
 interface WeatherRepository {
 
@@ -16,7 +13,12 @@ interface WeatherRepository {
 
     suspend fun saveCity(city: CityModel): Flow<Resource<CityModel>>
 
+
+
+    @Deprecated(message = "")
     suspend fun getHourlyForecast(cityId: Long, date: LocalDate): Flow<Resource<List<HourWeatherModel>>>
+
+    fun getForecastHourly(cityId: Long, date: LocalDate): Flow<List<HourWeatherModel>>
 
     suspend fun getForecastForDate(cityId: Long, date: LocalDate): Flow<Resource<DayWeatherModel>>
 

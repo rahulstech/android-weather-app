@@ -50,8 +50,6 @@ class HomeActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityHomeBinding
 
-    private val setting: SettingsStorage by lazy { SettingsStorage.Companion.get(this@HomeActivity) }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
